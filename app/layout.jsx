@@ -10,8 +10,15 @@ export const metadata = {
     template: "%s | JJDS Industries",
   },
   description:
-    "JJDS Industries delivers industrial construction, mechanical installation, structural steel, process pipework, shutdowns and plant installation across Australia.",
-  alternates: { canonical: "/" },
+    "JJDS Industries is an Australian industrial installation contractor delivering mechanical installation, structural steel, process pipework, shutdowns, plant upgrades and project support.",
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-AU": "/",
+      "en": "/",
+      "x-default": "/",
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_AU",
@@ -19,17 +26,27 @@ export const metadata = {
     siteName: "JJDS Industries",
     title: "Industrial Construction, Mechanical Installation & Structural Steel | JJDS Industries",
     description:
-      "Industrial plant installation, mechanical construction, structural steel, process pipework, shutdowns and maintenance across Australia.",
-    images: [{ url: "/jjds-logo.png", alt: "JJDS Industries" }],
+      "Australian industrial installation contractor for mechanical plant, structural steel, process pipework, shutdowns and industrial project delivery.",
+    images: [{ url: "/live-jobs/20261111_072319296_iOS.jpg", alt: "JJDS Industries industrial installation project" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "JJDS Industries | Industrial Construction Australia",
     description:
-      "Mechanical installation, structural steel, process pipework and industrial plant delivery across Australia.",
-    images: ["/jjds-logo.png"],
+      "Australian mechanical installation, structural steel, process pipework and industrial plant delivery contractor.",
+    images: ["/live-jobs/20261111_072319296_iOS.jpg"],
   },
   robots: { index: true, follow: true },
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  url: SITE,
+  name: "JJDS Industries",
+  inLanguage: "en-AU",
+  publisher: { "@id": `${SITE}/#organization` },
 };
 
 const organizationSchema = {
@@ -47,6 +64,25 @@ const organizationSchema = {
     { "@type": "PropertyValue", name: "ACN", value: "700 250 157" },
   ],
   areaServed: { "@type": "Country", name: "Australia" },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: "+61 427 626 101",
+    email: "operations@jjdsindustries.com.au",
+    availableLanguage: ["English"],
+    areaServed: "AU",
+  },
+  knowsAbout: [
+    "Industrial plant installation",
+    "Mechanical installation",
+    "Structural steel",
+    "Process pipework",
+    "Industrial shutdowns",
+    "Plant upgrades",
+    "Water treatment installation",
+    "Waste processing installation",
+    "Industrial maintenance"
+  ],
 };
 
 export default function RootLayout({ children }) {
@@ -55,7 +91,7 @@ export default function RootLayout({ children }) {
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteSchema, organizationSchema]) }}
         />
         {children}
         <SpeedInsights />
