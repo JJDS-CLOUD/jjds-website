@@ -10,7 +10,7 @@ export const metadata = {
     description: liveJobFeedMeta.description,
     url: "https://www.jjdsindustries.com.au/live-job-library",
     type: "website",
-    images: ["/jjds-logo.png"],
+    images: ["/live-jobs/20261111_072319296_iOS.jpg"],
   },
 };
 
