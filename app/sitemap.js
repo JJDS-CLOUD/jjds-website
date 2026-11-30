@@ -7,8 +7,8 @@ export default function sitemap() {
   return routes.map((route) => ({
     url: `${SITE}${route === "/" ? "" : route}`,
     lastModified: new Date(),
-    changeFrequency: route === "/" ? "weekly" : "monthly",
-    priority: route === "/" ? 1 : 0.85,
+    changeFrequency: route === "/" || route === "/live-job-library" ? "weekly" : "monthly",
+    priority: route === "/" ? 1 : route === "/live-job-library" ? 0.95 : 0.85,
   }));
 }
 
