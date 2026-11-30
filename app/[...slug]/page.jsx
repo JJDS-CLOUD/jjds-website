@@ -21,14 +21,21 @@ export async function generateMetadata({ params }) {
   return {
     title: page.title,
     description: page.description,
-    alternates: { canonical: page.path },
+    alternates: {
+      canonical: page.path,
+      languages: {
+        "en-AU": page.path,
+        "en": page.path,
+        "x-default": page.path,
+      },
+    },
     openGraph: {
       title: page.title, description: page.description, url: page.path,
-      type: "website", images: ["/jjds-logo.png"],
+      type: "website", images: ["/live-jobs/20261111_072319296_iOS.jpg"],
     },
     twitter: {
       card: "summary_large_image", title: page.title,
-      description: page.description, images: ["/jjds-logo.png"],
+      description: page.description, images: ["/live-jobs/20261111_072319296_iOS.jpg"],
     },
   };
 }
