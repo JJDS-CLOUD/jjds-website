@@ -101,7 +101,7 @@ export const seoPages = [
     title: "Remote and Regional Industrial Site Works",
     hero: "Mobile crews for regional, remote and difficult-access works requiring practical steel, mechanical, civil and compliance delivery.",
     description: "JJDS Industries mobilises practical crews for remote, regional and difficult-access works including steel, civil, mechanical, pipework and installation.",
-    bullets: ["Remote and regional mobilisation", "Steel, mechanical and civil site packages", "Shutdown, upgrade and access-constrained works", "Plant, bridge, culvert and infrastructure support", "Clear RFQ to handover communication"],
+    bullets: ["Remote and regional mobilisation", "Steel, mechanical and civil site packages", "Shutdown, upgrade and access-constrained works", "Plant and infrastructure support", "Clear RFQ to handover communication"],
     sectors: ["Regional Australia", "Remote sites", "Civil infrastructure", "Industrial plants", "Council assets"],
     image: null,
   },
@@ -114,17 +114,6 @@ export const seoPages = [
     description: "JJDS Industries supports EPC contractors and consulting engineers with installation crews, compliance documentation, fabrication, steelwork and mechanical installation.",
     bullets: ["RFQ review and install input", "Contractor supply and installation packages", "Mechanical, steel, civil and process plant support", "Site-ready documentation and reporting", "Straight communication with project teams"],
     sectors: ["EPC contractors", "Consulting engineers", "Tier contractors", "Waste and water", "Industrial upgrades"],
-    image: null,
-  },
-  {
-    path: "/civil-infrastructure",
-    navLabel: "Civil Infra",
-    eyebrow: "Civil Infrastructure",
-    title: "Civil Infrastructure and Bridge Support Works",
-    hero: "Bridge component works, culvert relining, drainage upgrades, steel repairs, site welding and remote construction support.",
-    description: "JJDS Industries assists civil and infrastructure projects with bridge works, culvert relining, drainage upgrades, steel repairs and remote support.",
-    bullets: ["Bridge and civil component installation", "Culvert relining and drainage upgrades", "Structural repairs and site fabrication", "Remote access and regional support", "Compliance documentation and delivery records"],
-    sectors: ["Bridge works", "Drainage", "Culverts", "Councils", "Remote infrastructure"],
     image: null,
   },
   {
@@ -199,5 +188,4 @@ export const seoPages = [
   },
 
 ];
-
 

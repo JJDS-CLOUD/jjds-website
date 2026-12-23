@@ -21,7 +21,7 @@ async function run() {
     if (attempt === 99) throw new Error(`Production server did not start: ${serverOutput}`);
     await pause(100);
   }
-  assert.equal(services.length, 17);
+  assert.equal(services.length, 16);
   for (const path of ['/', '/live-job-library', ...services]) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200, path);
@@ -38,12 +38,12 @@ async function run() {
   assert.equal((await fetch(origin + '/missing/nested-page')).status, 404);
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
   for (const path of services) assert.ok(sitemap.includes(path));
-  console.log('PASS: server-rendered homepage, library and 17 services; canonicals, sitemap, three redirects and 404s');
+  console.log('PASS: server-rendered homepage, library and 16 services; canonicals, sitemap, three redirects and 404s');
 
   browser = await chromium.launch({
     headless: true,
     executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--single-process'],
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
   const context = await browser.newContext();
   const page = await context.newPage();

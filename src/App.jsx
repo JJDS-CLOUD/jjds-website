@@ -66,7 +66,6 @@ const menuGroups = [
       { label: "EPC Contractors", href: "/epc-contractor-support", text: "RFQ, install and compliance support" },
       { label: "Waste Processing", href: "/waste-processing-installation", text: "Depackers, pipework and plant works" },
       { label: "Water Treatment", href: "/water-treatment-installation", text: "Pumps, pipework and equipment install" },
-      { label: "Civil Infrastructure", href: "/civil-infrastructure", text: "Bridge, drainage and culvert support" },
       { label: "Remote Site Works", href: "/remote-site-works", text: "Regional and difficult access jobs" },
     ],
   },
@@ -130,107 +129,23 @@ const complianceItems = [
 ];
 
 
-const galleryImages = [];
-
-
-const bridgeConditionGallery = [];
-
-function BridgeConditionGallery() {
-  return (
-    <section className="border-y border-[#C9CDD2]/15 bg-[#050505] px-5 py-24">
-      <div className="mx-auto max-w-7xl">
-        <SectionLabel light>Bridge replacement project</SectionLabel>
-
-        <div className="mt-4 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-          <div>
-            <h2 className="text-4xl font-semibold leading-[0.95] tracking-[-0.05em] text-white md:text-6xl">
-              Existing Structure Condition Assessment
-            </h2>
-          </div>
-
-          <div>
-            <p className="text-lg leading-8 text-slate-300">
-              These photographs were taken during a bridge replacement project
-              to document the condition of the existing structural steel before
-              demolition and replacement works.
-            </p>
-            <p className="mt-4 leading-7 text-slate-400">
-              The inspection identified corrosion, pitting, coating failure and
-              areas of deterioration requiring engineering review, replacement
-              planning and controlled site execution.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {bridgeConditionGallery.map((photo) => (
-            <figure
-              key={photo.src}
-              className="group overflow-hidden border-y border-white/10 bg-[#111827]"
-            >
-              <div className="relative h-80 overflow-hidden">
-                <img
-                  src={photo.src}
-                  alt={`${photo.label} bridge corrosion condition`}
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <span className="absolute bottom-4 left-4 border-l-2 border-[#2F8DFF] pl-3 text-xs font-semibold tracking-[0.12em] text-white">
-                  {photo.label}
-                </span>
-              </div>
-
-              <figcaption className="p-6">
-                <h3 className="text-2xl font-semibold text-white">{photo.title}</h3>
-                <p className="mt-3 leading-7 text-slate-300">{photo.text}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        <div className="mt-14 border-y border-[#005BFF]/30 py-8 md:py-10">
-          <h3 className="text-3xl font-semibold text-white">
-            Bridge Rehabilitation & Replacement Capability
-          </h3>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              "Existing asset condition assessments",
-              "Bridge rehabilitation and replacement",
-              "Structural steel replacement",
-              "Corrosion and deterioration documentation",
-              "Demolition and installation planning",
-              "Site welding and structural modifications",
-              "Temporary works and lifting support",
-              "QA/QC and completion records",
-              "Regional and remote mobilisation",
-            ].map((item) => (
-              <div
-                key={item}
-                className="border-b border-white/10 py-4 font-semibold text-white"
-              >
-                <span className="mr-2 text-[#2F8DFF]">✓</span>
-                {item}
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
-            <GradientButton href="/">Discuss a Bridge Project</GradientButton>
-            <GhostButton href={`tel:${phoneClean}`} className="w-full sm:w-auto">Call JJDS</GhostButton>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+const galleryImages = [
+  { src: latestProjectImages[0], alt: "JJDS Industries industrial plant installation", label: "Plant installation" },
+  { src: latestProjectImages[1], alt: "JJDS Industries mechanical installation works", label: "Mechanical works" },
+  { src: latestProjectImages[2], alt: "JJDS Industries structural steel installation", label: "Structural steel" },
+  { src: latestProjectImages[3], alt: "JJDS Industries process pipework installation", label: "Process pipework" },
+  { src: latestProjectImages[4], alt: "JJDS Industries shutdown support works", label: "Shutdown support" },
+  { src: latestProjectImages[5], alt: "JJDS Industries site fabrication works", label: "Site fabrication" },
+  { src: latestProjectImages[6], alt: "JJDS Industries plant upgrade works", label: "Plant upgrade" },
+  { src: latestProjectImages[7], alt: "JJDS Industries project delivery", label: "Project delivery" },
+];
 
 
 function ServiceGallery({ page }) {
   if (!page.gallery?.length) return null;
 
   return (
-    <section className="border-y border-[#C9CDD2]/15 bg-[#050505] px-5 py-24">
+    <section className="border-y border-[#C9CDD2]/15 bg-[#050A12] px-5 py-24">
       <div className="mx-auto max-w-7xl">
         <SectionLabel light>Project photography</SectionLabel>
 
@@ -249,7 +164,7 @@ function ServiceGallery({ page }) {
           {page.gallery.map((photo, index) => (
             <figure
               key={`${photo.src}-${index}`}
-              className="group overflow-hidden border-y border-white/10 bg-[#111827]"
+              className="group overflow-hidden border-y border-white/10 bg-[#0B1118]"
             >
               <div className="relative h-80 overflow-hidden">
                 <img
@@ -348,7 +263,7 @@ function DropdownMenu({ group }) {
     return () => document.removeEventListener("pointerdown", dismiss);
   }, [open]);
   return (
-    <div ref={root} className="relative" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} onKeyDown={(event) => {
+    <div ref={root} className="static" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} onKeyDown={(event) => {
       if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); }
     }}>
       <button ref={trigger} type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10">
@@ -367,22 +282,53 @@ function DropdownMenu({ group }) {
 }
 
 function Header() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButton = useRef(null);
+  const root = useRef(null);
+  const closeMenu = () => setMobileOpen(false);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const dismiss = (event) => {
+      if (event.type === "keydown" && event.key === "Escape") {
+        setMobileOpen(false);
+        menuButton.current?.focus();
+      } else if (event.type === "pointerdown" && !root.current?.contains(event.target)) {
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("keydown", dismiss);
+    document.addEventListener("pointerdown", dismiss);
+    return () => {
+      document.removeEventListener("keydown", dismiss);
+      document.removeEventListener("pointerdown", dismiss);
+    };
+  }, [mobileOpen]);
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050A12]/95 backdrop-blur-xl">
-        <div className="mx-auto flex min-h-[78px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:min-h-[92px] lg:px-10">
-          <a href="/" className="flex min-w-0 items-center gap-3">
+      <header ref={root} className="sticky top-0 z-50 border-b border-white/10 bg-[#050A12]/[0.96] backdrop-blur-xl">
+        <div className="relative mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:min-h-[88px] lg:px-10">
+          <a href="/" className="flex min-w-0 items-center gap-3" onClick={closeMenu}>
             <img src="/jjds-logo.png" alt="JJDS Industries" className="h-12 w-12 object-contain sm:h-14 sm:w-14 lg:h-16 lg:w-16" />
             <div className="hidden sm:block">
-              <p className="chrome-text text-sm font-semibold tracking-[0.14em] sm:text-base">JJDS INDUSTRIES</p>
-              <p className="mt-1 text-[11px] tracking-[0.08em] text-slate-400">Integrated Industrial Delivery</p>
+              <p className="text-sm font-semibold tracking-[0.1em] text-white sm:text-base">JJDS INDUSTRIES</p>
+              <p className="mt-1 hidden text-[11px] text-slate-400 sm:block">Industrial installation & mechanical works</p>
             </div>
           </a>
-          <a href="/live-job-library" className="jjds-secondary inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold">
-            Project Gallery
-          </a>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Main navigation" className="hidden items-center gap-3 xl:flex">
+              {menuGroups.map((group) => <DropdownMenu key={group.label} group={group} />)}
+            </nav>
+            <a href="/live-job-library" className="inline-flex min-h-11 items-center justify-center border border-[#2F8DFF] px-5 text-sm font-semibold text-white transition hover:bg-[#005BFF]">Gallery</a>
+            <button ref={menuButton} type="button" aria-label="Toggle navigation menu" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen((open) => !open)} className="min-h-11 border border-white/20 px-4 text-sm font-semibold text-white xl:hidden">{mobileOpen ? "Close" : "Menu"}</button>
+          </div>
         </div>
+        <nav id="mobile-navigation" hidden={!mobileOpen} aria-label="Mobile navigation" className="max-h-[calc(100svh-180px)] overflow-y-auto border-t border-white/10 bg-[#050A12] px-4 py-4 xl:hidden">
+          {menuGroups.map((group) => <div key={group.label} className="mb-5">
+            <p className="mb-2 text-xs font-semibold tracking-widest text-[#99C8FF]">{group.label}</p>
+            <div className="grid gap-2 sm:grid-cols-2">{group.items.map((item) => <a key={item.href + item.label} href={item.href} onClick={closeMenu} className="block border-b border-white/10 px-2 py-3 text-sm text-white">{item.label}</a>)}</div>
+          </div>)}
+        </nav>
       </header>
     </>
   );
@@ -421,38 +367,36 @@ function HomePage() {
       <Header />
       <noscript><style>{`[data-home-panel][hidden] { display: block !important; } [data-home-panel] + [data-home-panel] { margin-top: 3rem; }`}</style></noscript>
       <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#050A12] text-white">
-        <section className="border-b border-white/10">
-          <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[0.92fr_1.08fr]">
-            <div className="relative flex min-h-[500px] flex-col justify-center px-5 py-14 sm:px-8 md:px-12 lg:min-h-[650px] lg:border-r lg:border-white/10 lg:px-16">
-              <div className="absolute inset-0 opacity-[0.16] [background-image:linear-gradient(rgba(201,205,210,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(47,141,255,.10)_1px,transparent_1px)] [background-size:56px_56px]" />
-              <div className="relative">
-                <SectionLabel light>INTEGRATED INDUSTRIAL DELIVERY</SectionLabel>
-                <h1 className="mt-7 max-w-5xl text-[clamp(3.4rem,8.6vw,8.3rem)] font-semibold leading-[0.86] tracking-[-0.06em]">
-                  We install what<br /><span className="chrome-text">keeps industry moving.</span>
-                </h1>
-                <p className="mt-7 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-                  Mechanical installation, structural steel, process pipework, shutdowns and industrial plant delivery — built around practical site execution.
-                </p>
-                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                  <GradientButton href="/#contact">Send us the scope</GradientButton>
-                  <GhostButton href={`tel:${phoneClean}`}>Call {BRAND.phone}</GhostButton>
-                </div>
-              </div>
+        <section className="relative isolate overflow-hidden border-b border-white/10">
+          <Image
+            fill priority sizes="100vw"
+            src={latestProjectImages[0]}
+            alt="JJDS industrial project installation"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,18,0.97)_0%,rgba(5,10,18,0.86)_42%,rgba(5,10,18,0.38)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(0,91,255,0.30),transparent_38%)]" />
+          <div className="relative mx-auto flex min-h-[560px] max-w-[1600px] flex-col justify-center px-5 py-16 sm:px-8 md:px-12 lg:min-h-[680px] lg:px-16">
+            <SectionLabel light>INTEGRATED INDUSTRIAL DELIVERY</SectionLabel>
+            <h1 className="mt-7 max-w-5xl text-[clamp(3.15rem,8vw,7.4rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
+              Industrial work.<br /><span className="chrome-text">Delivered properly.</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+              Mechanical installation, structural steel, process pipework, shutdowns and industrial plant delivery — built around practical site execution.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <GradientButton href="/#contact">Send us the scope</GradientButton>
+              <GhostButton href={`tel:${phoneClean}`}>Call {BRAND.phone}</GhostButton>
             </div>
-
-            <div className="relative min-h-[420px] lg:min-h-[650px]">
-              <Image
-                fill priority sizes="(min-width: 1024px) 54vw, 100vw"
-                src={latestProjectImages[0]}
-                alt="JJDS industrial project installation"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050A12]/90 via-transparent to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 border-t border-white/15 bg-[#050A12]/80 px-5 py-5 backdrop-blur-sm sm:px-8">
-                <p className="text-[10px] font-semibold tracking-[0.16em] text-[#86C0F4]">CURRENT PROJECT</p>
-                <h2 className="mt-2 text-xl font-semibold sm:text-2xl">Industrial plant installation</h2>
-                <p className="mt-1 text-sm text-slate-300">Current JJDS project</p>
-              </div>
+          </div>
+          <div className="relative border-t border-white/12 bg-[#050A12]/85 backdrop-blur-sm">
+            <div className="mx-auto grid max-w-[1600px] grid-cols-2 lg:grid-cols-4">
+              {trustStats.map(([title, text]) => (
+                <div key={title} className="border-b border-white/10 px-5 py-5 sm:px-8 lg:border-b-0 lg:border-r lg:border-white/10">
+                  <p className="text-base font-semibold text-white sm:text-lg">{title}</p>
+                  <p className="mt-1 text-xs leading-5 text-slate-400">{text}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -504,6 +448,21 @@ function HomePage() {
                   ))}
                 </div>
               </div>
+
+              <div className="mt-14">
+                <SectionLabel light>Project photography</SectionLabel>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {galleryImages.map((photo) => (
+                    <figure key={photo.src} className="group overflow-hidden border-y border-white/10 bg-[#08111E]">
+                      <div className="relative h-56 overflow-hidden">
+                        <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#050A12]/80 via-transparent to-transparent" />
+                        <span className="absolute bottom-4 left-4 border-l-2 border-[#2F8DFF] pl-3 text-xs font-semibold tracking-[0.12em] text-white">{photo.label}</span>
+                      </div>
+                    </figure>
+                  ))}
+                </div>
+              </div>
             </section>
 
             <section id="capabilities" data-home-panel hidden={activeTab !== "capabilities"} aria-label="Capabilities">
@@ -528,7 +487,7 @@ function HomePage() {
                 </div>
               </div>
               <details className="mt-8 border-t border-white/12 py-5">
-                <summary className="cursor-pointer font-semibold">Explore all 17 specialist services</summary>
+                <summary className="cursor-pointer font-semibold">Explore all {seoPages.length} specialist services</summary>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{seoPages.map((page) => <a key={page.path} href={page.path} className="border-b border-white/12 py-3 font-semibold hover:text-[#005BFF]">{page.title} →</a>)}</div>
               </details>
             </section>
@@ -578,6 +537,17 @@ function HomePage() {
                   ))}
                 </div>
               </div>
+
+              <div className="mt-12 border-t border-white/12 pt-8">
+                <SectionLabel light>Project controls</SectionLabel>
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {complianceItems.map((item) => (
+                    <div key={item} className="flex items-start gap-3 border-b border-white/10 py-3 text-sm text-slate-300">
+                      <span className="text-[#2F8DFF]">✓</span>{item}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </section>
 
             <section id="contact" data-home-panel hidden={activeTab !== "contact"} aria-label="Contact">
@@ -611,10 +581,10 @@ function ServicePage({ page }) {
   return (
     <>
       <Header />
-      <main id="main-content" tabIndex={-1} className="bg-[#050505] text-white">
+      <main id="main-content" tabIndex={-1} className="bg-[#050A12] text-white">
         <section className="relative overflow-hidden px-4 py-14 sm:px-5 sm:py-20 md:py-32">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(47,141,255,0.22),transparent_34%),linear-gradient(135deg,#050505,#09111c_55%,#050505)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,91,255,0.30),transparent_34%),linear-gradient(90deg,rgba(0,0,0,0.94),rgba(0,0,0,0.62),rgba(0,0,0,0.9))]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(47,141,255,0.22),transparent_34%),linear-gradient(135deg,#050A12,#08111E_55%,#050A12)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,91,255,0.30),transparent_34%),linear-gradient(90deg,rgba(5,10,18,0.94),rgba(5,10,18,0.62),rgba(5,10,18,0.9))]" />
           <div className="relative mx-auto grid max-w-7xl gap-8 pt-4 sm:gap-10 sm:pt-8 lg:grid-cols-[1.1fr_0.9fr] lg:pt-12">
             <div><SectionLabel light>{page.eyebrow}</SectionLabel><h1 className="chrome-text mt-4 text-[clamp(2.55rem,12vw,7rem)] font-semibold leading-[0.96] tracking-[-0.06em] sm:mt-5 sm:tracking-[-0.075em]">{page.title}</h1><p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8 md:text-xl">{page.hero}</p><div className="mt-8 flex flex-wrap gap-4"><GradientButton href="/#contact">Send RFQ / drawings</GradientButton><GhostButton href={`tel:${phoneClean}`}>Call now</GhostButton></div></div>
             <EnquiryForm compact pageTitle={page.title} />
@@ -631,7 +601,7 @@ function ServicePage({ page }) {
 
         
 
-        <section className="bg-[#111827] px-4 py-16 sm:px-5 sm:py-24">
+        <section className="bg-[#0B1118] px-4 py-16 sm:px-5 sm:py-24">
           <div className="mx-auto max-w-7xl"><SectionLabel light>Best fit sectors</SectionLabel><h2 className="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.015em] md:text-6xl">Where our crews are a good fit.</h2><div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-6">{page.sectors.map((item) => <span key={item} className="text-base font-semibold text-white">{item}</span>)}</div></div>
         </section>
         <section className="bg-slate-100 px-5 py-24 text-slate-950">
@@ -643,11 +613,25 @@ function ServicePage({ page }) {
             </div>
           </div>
         </section>
-        <section className="bg-[#111827] px-4 py-16 sm:px-5 sm:py-24">
+        <section className="bg-[#0B1118] px-4 py-16 sm:px-5 sm:py-24">
           <div className="mx-auto max-w-7xl">
             <SectionLabel light>Project controls</SectionLabel>
             <h2 className="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.015em] md:text-6xl">Safety and quality kept with the job.</h2>
             <div className="mt-10 border-t border-white/15">{complianceItems.map((item, index) => <div key={item} className="grid grid-cols-[44px_1fr] border-b border-white/15 py-5"><span className="text-xs font-medium text-slate-500">0{index + 1}</span><span className="font-semibold text-white">{item}</span></div>)}</div>
+          </div>
+        </section>
+        <section className="bg-[#08111E] px-4 py-16 sm:px-5 sm:py-24">
+          <div className="mx-auto max-w-7xl">
+            <SectionLabel light>Related services</SectionLabel>
+            <h2 className="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.015em] md:text-6xl">Other scopes we deliver.</h2>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {seoPages.filter((item) => item.path !== page.path).slice(0, 4).map((item) => (
+                <a key={item.path} href={item.path} className="border-t border-white/15 py-5 transition hover:text-[#66BFFF]">
+                  <span className="text-[11px] font-semibold tracking-[0.16em] text-[#86C0F4]">{item.eyebrow}</span>
+                  <span className="mt-2 block text-lg font-semibold text-white">{item.title}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
         <section className="bg-white px-4 py-16 text-slate-950 sm:px-5 sm:py-24"><div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_0.9fr]"><div><SectionLabel>Why JJDS</SectionLabel><h2 className="mt-3 text-4xl font-semibold tracking-[-0.015em] md:text-6xl">A practical contractor you can deal with directly.</h2><p className="mt-6 text-lg leading-8 text-slate-400">JJDS provides experienced trades with direct supervision and straightforward communication. We work through site issues as they come up and keep the client informed.</p><div className="mt-8 flex flex-wrap gap-4"><GradientButton href="/#contact">Start enquiry</GradientButton><a href="/" className="inline-flex min-h-12 items-center justify-center border border-slate-950 px-6 text-sm font-semibold text-slate-950 transition hover:bg-slate-950 hover:text-white">Back home</a></div></div><div className="min-h-72 border-l border-white/12 bg-[linear-gradient(135deg,#f8fafc,#eef4fb)]" /></div></section>
@@ -659,7 +643,7 @@ function ServicePage({ page }) {
 }
 
 function Footer() {
-  return <footer className="border-t border-white/10 bg-[#050505] px-5 py-14 text-slate-300">
+  return <footer className="border-t border-white/10 bg-[#050A12] px-5 py-14 text-slate-300">
     <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 lg:grid-cols-4">
       <div><img src="/jjds-logo.png" alt="JJDS Industries" className="h-28 w-auto object-contain" /><p className="mt-5 max-w-sm leading-7 text-slate-400">Integrated industrial construction, mechanical installation, structural steel, process pipework, shutdown and maintenance support across Australia.</p></div>
       <div><p className="font-semibold tracking-[0.18em] text-white">Capabilities</p><div className="mt-5 grid gap-3 text-sm">{seoPages.slice(0, 6).map((page) => <a key={page.path} href={page.path} className="hover:text-[#99C8FF]">{page.navLabel}</a>)}</div></div>
@@ -671,7 +655,7 @@ function Footer() {
 }
 
 function MobileButtons() {
-  return <div className="pb-[env(safe-area-inset-bottom)] fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-white/10 bg-[#050505]/95 backdrop-blur md:hidden"><a href={`tel:${phoneClean}`} className="flex min-h-14 items-center justify-center bg-[#005BFF] px-4 text-sm font-semibold text-white">Call JJDS</a><a href={`sms:${phoneClean}?&body=${encodeURIComponent("Hi JJDS, I would like to enquire about a job.")}`} className="flex min-h-14 items-center justify-center border-l border-white/10 px-4 text-sm font-semibold text-white">SMS JJDS</a></div>;
+  return <div className="pb-[env(safe-area-inset-bottom)] fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-white/10 bg-[#050A12]/95 backdrop-blur md:hidden"><a href={`tel:${phoneClean}`} className="flex min-h-14 items-center justify-center bg-[#005BFF] px-4 text-sm font-semibold text-white">Call JJDS</a><a href={`sms:${phoneClean}?&body=${encodeURIComponent("Hi JJDS, I would like to enquire about a job.")}`} className="flex min-h-14 items-center justify-center border-l border-white/10 px-4 text-sm font-semibold text-white">SMS JJDS</a></div>;
 }
 
 export default function App({ path = "/" }) {
@@ -679,4 +663,3 @@ export default function App({ path = "/" }) {
   if (page) return <ServicePage page={page} />;
   return <HomePage />;
 }
-
