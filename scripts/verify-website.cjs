@@ -22,7 +22,7 @@ async function run() {
     await pause(100);
   }
   assert.equal(services.length, 16);
-  for (const path of ['/', '/live-job-library', ...services]) {
+  for (const path of ['/', '/services', '/projects', '/live-job-library', ...services]) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200, path);
     const html = await response.text();

@@ -3,20 +3,9 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { seoPages } from "../data/services";
-
-const BRAND = {
-  name: "JJDS INDUSTRIES",
-  tagline: "Industrial installation and mechanical works",
-  slogan:
-    "Mechanical Installation • Structural Steel • Process Pipework • Shutdowns • Water & Wastewater • EPC Contractor Support",
-  phone: "0427 626 101",
-  email: "operations@jjdsindustries.com.au",
-  owner: "James Burnett",
-  abn: "39 700 250 157",
-  acn: "700 250 157",
-};
-
-const phoneClean = BRAND.phone.replaceAll(" ", "");
+import { liveJobs } from "../data/live-jobs";
+import { BRAND, phoneClean, Header, Footer, MobileButtons, BackToTop } from "./SiteChrome";
+import LiveJobGallery from "./LiveJobGallery";
 
 const latestProjectImages = [
   "/live-jobs/20261111_072319296_iOS.jpg",
@@ -38,48 +27,7 @@ const latestProjectImages = [
   "/live-jobs/IMG_7792.jpg",
 ];
 
-
-const menuGroups = [
-  {
-    label: "Services",
-    items: [
-      "/industrial-plant-installation",
-      "/mechanical-installation-contractor",
-      "/structural-steel-fabrication",
-      "/process-pipework-australia",
-      "/site-welding-australia",
-      "/shutdown-contractors-australia",
-      "/industrial-maintenance-australia",
-      "/hseq-compliance",
-    ]
-      .map((path) => seoPages.find((page) => page.path === path))
-      .filter(Boolean)
-      .map((page) => ({
-        label: page.navLabel,
-        href: page.path,
-        text: page.eyebrow,
-      })),
-  },
-  {
-    label: "Industries",
-    items: [
-      { label: "EPC Contractors", href: "/epc-contractor-support", text: "RFQ, install and compliance support" },
-      { label: "Waste Processing", href: "/waste-processing-installation", text: "Depackers, pipework and plant works" },
-      { label: "Water Treatment", href: "/water-treatment-installation", text: "Pumps, pipework and equipment install" },
-      { label: "Remote Site Works", href: "/remote-site-works", text: "Regional and difficult access jobs" },
-    ],
-  },
-  {
-    label: "Company",
-    items: [
-      { label: "Why JJDS", href: "/#why", text: "How we work with clients and site teams" },
-      { label: "LIVE JOBS", href: "/live-job-library", text: "Current project photos" },
-      { label: "Gallery", href: "/live-job-library", text: "Real JJDS site delivery photos" },
-      { label: "Compliance", href: "/hseq-compliance", text: "SWMS, permits, records and handover" },
-      { label: "Contact", href: "/#contact", text: "Send drawings, photos or an RFQ" },
-    ],
-  },
-];
+const serviceImage = (index) => latestProjectImages[index % latestProjectImages.length];
 
 const capabilityPaths = ["/industrial-plant-installation", "/mechanical-installation-contractor", "/process-pipework-australia", "/structural-steel-fabrication", "/shutdown-contractors-australia", "/hseq-compliance"];
 
@@ -128,7 +76,6 @@ const complianceItems = [
   "Defect closeout and handover records",
 ];
 
-
 const galleryImages = [
   { src: latestProjectImages[0], alt: "JJDS Industries industrial plant installation", label: "Plant installation" },
   { src: latestProjectImages[1], alt: "JJDS Industries mechanical installation works", label: "Mechanical works" },
@@ -140,67 +87,109 @@ const galleryImages = [
   { src: latestProjectImages[7], alt: "JJDS Industries project delivery", label: "Project delivery" },
 ];
 
+const totalProjectPhotos = liveJobs.reduce((total, job) => total + job.images.length, 0);
 
-function ServiceGallery({ page }) {
-  if (!page.gallery?.length) return null;
+const heroStats = [
+  { value: seoPages.length, label: "Specialist service lines" },
+  { value: totalProjectPhotos, label: "Project photographs" },
+  { value: liveJobs.length, label: "Live project feeds" },
+  { value: deliverySteps.length, label: "Delivery stages" },
+];
 
-  return (
-    <section className="border-y border-[#C9CDD2]/15 bg-[#050A12] px-5 py-24">
-      <div className="mx-auto max-w-7xl">
-        <SectionLabel light>Project photography</SectionLabel>
-
-        <div className="mt-4 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-          <h2 className="text-4xl font-semibold leading-[0.95] tracking-[-0.05em] text-white md:text-6xl">
-            {page.galleryTitle || `${page.title} Gallery`}
-          </h2>
-
-          <p className="text-lg leading-8 text-slate-300">
-            {page.galleryIntro ||
-              "Real JJDS project photography showing installation, fabrication and site delivery capability."}
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {page.gallery.map((photo, index) => (
-            <figure
-              key={`${photo.src}-${index}`}
-              className="group overflow-hidden border-y border-white/10 bg-[#0B1118]"
-            >
-              <div className="relative h-80 overflow-hidden">
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <span className="absolute bottom-4 left-4 border-l-2 border-[#2F8DFF] pl-3 text-xs font-semibold tracking-[0.12em] text-white">
-                  {photo.label}
-                </span>
-              </div>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+const capabilityTicker = [
+  "Mechanical installation",
+  "Structural steel",
+  "Process pipework",
+  "Shutdowns",
+  "Plant upgrades",
+  "Water treatment",
+  "Waste processing",
+  "EPC contractor support",
+];
 
 function SectionLabel({ children, light = false }) {
   return (
     <div className="flex items-center gap-3">
       <span className={`h-px w-9 ${light ? "bg-gradient-to-r from-[#D8DEE5] to-[#2F8DFF]" : "bg-gradient-to-r from-[#7B8794] to-[#005BFF]"}`} />
-      <p className={`text-[11px] font-semibold tracking-[0.18em] ${light ? "text-[#BFC8D2]" : "text-[#5481A5]"}`}>{children}</p>
+      <p className={`font-mono text-[11px] font-medium uppercase tracking-[0.22em] ${light ? "text-[#BFC8D2]" : "text-[#86C0F4]"}`}>{children}</p>
+    </div>
+  );
+}
+
+function SectionIntro({ number, label, title, lede, ratio = "7/5", light = false }) {
+  const grid = ratio === "5/7" ? "lg:grid-cols-[0.8fr_1.2fr]" : "lg:grid-cols-[1.2fr_0.8fr]";
+  return (
+    <div>
+      <div className="flex items-center gap-4">
+        <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#86C0F4]">{number}</span>
+        <span className="h-px flex-1 bg-white/[0.08]" />
+        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#86C0F4]">{label}</span>
+      </div>
+      <div className={`mt-8 grid gap-8 ${grid} lg:items-end`}>
+        <h2 className={`font-display text-[clamp(2.4rem,5vw,4.8rem)] font-semibold leading-[0.92] tracking-[-0.035em] ${light ? "text-white" : "text-white"}`}>
+          {title}
+        </h2>
+        {lede ? <p className="measure text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">{lede}</p> : null}
+      </div>
     </div>
   );
 }
 
 function GradientButton({ href, children, className = "", onClick }) {
-  return <a href={href} onClick={onClick} className={`jjds-primary inline-flex min-h-12 items-center justify-center px-6 text-sm font-semibold tracking-[0.02em] text-white transition ${className}`}>{children}</a>;
+  return <a href={href} onClick={onClick} className={`jjds-primary inline-flex min-h-12 items-center justify-center px-6 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-white transition ${className}`}>{children}</a>;
 }
 
 function GhostButton({ href, children, className = "", onClick }) {
-  return <a href={href} onClick={onClick} className={`jjds-secondary inline-flex min-h-12 items-center justify-center px-6 text-sm font-semibold tracking-[0.02em] transition ${className}`}>{children}</a>;
+  return <a href={href} onClick={onClick} className={`jjds-secondary inline-flex min-h-12 items-center justify-center px-6 font-mono text-[11px] font-medium uppercase tracking-[0.16em] transition ${className}`}>{children}</a>;
+}
+
+function Reveal({ children, delay = 0, className = "" }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") { setVisible(true); return; }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { setVisible(true); observer.disconnect(); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return <div ref={ref} className={`reveal ${visible ? "is-visible" : ""} ${className}`} style={{ "--reveal-delay": `${delay}ms` }}>{children}</div>;
+}
+
+function CountUp({ value, suffix = "" }) {
+  const ref = useRef(null);
+  const [display, setDisplay] = useState(value);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setDisplay(value); return; }
+    let frame = 0;
+    let started = false;
+    const run = () => {
+      if (started) return;
+      started = true;
+      const duration = 1100;
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setDisplay(Math.round(value * eased));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) { run(); observer.disconnect(); } });
+    }, { threshold: 0.4 });
+    observer.observe(node);
+    return () => { observer.disconnect(); if (frame) cancelAnimationFrame(frame); };
+  }, [value]);
+  return <span ref={ref} className="tabular">{display.toLocaleString("en-AU")}{suffix}</span>;
 }
 
 function EnquiryForm({ compact = false, light = false, pageTitle = "Website enquiry" }) {
@@ -216,16 +205,16 @@ function EnquiryForm({ compact = false, light = false, pageTitle = "Website enqu
       setStatus("Enquiry copied. Paste it into your email and send it to JJDS.");
     } catch { setStatus("Copy is unavailable. Select your details and email " + BRAND.email + "."); }
   };
-  const fieldClass = `w-full border-b px-0 py-4 outline-none placeholder:text-slate-400 focus:border-[#2F8DFF] ${light ? "border-white/12 bg-white text-slate-950" : "border-white/20 bg-transparent text-white"}`;
+  const fieldClass = `w-full border-b px-0 py-4 outline-none placeholder:text-slate-500 focus:border-[#2F8DFF] ${light ? "border-white/12 bg-white text-slate-950" : "border-white/20 bg-transparent text-white"}`;
   const labelClass = `grid gap-2 text-sm font-medium ${light ? "text-slate-700" : "text-slate-200"}`;
   return (
     <form className="enquiry-form py-2" onSubmit={(event) => {
       event.preventDefault(); window.location.href = mailtoLink;
       setStatus("Your email app should open with these details. Attach any drawings or photos, then send the email. If nothing opens, copy your enquiry below.");
     }}>
-      <p className={`text-xs font-semibold tracking-[0.3em] ${light ? "text-[#005BFF]" : "text-[#C9E3FF]"}`}>Project enquiry</p>
-      <h3 className={`mt-2 text-3xl font-semibold ${light ? "text-slate-950" : "text-white"}`}>Tell us about the job</h3>
-      <p className={`mt-3 text-sm leading-6 ${light ? "text-slate-400" : "text-slate-300"}`}>This prepares an email in your email app. Add drawings or photos before sending.</p>
+      <p className={`font-mono text-[10px] font-medium uppercase tracking-[0.24em] ${light ? "text-[#005BFF]" : "text-[#86C0F4]"}`}>Project enquiry</p>
+      <h3 className={`mt-2 font-display text-3xl font-semibold tracking-[-0.03em] ${light ? "text-slate-950" : "text-white"}`}>Tell us about the job</h3>
+      <p className={`mt-3 text-sm leading-6 ${light ? "text-slate-500" : "text-slate-300"}`}>This prepares an email in your email app. Add drawings or photos before sending.</p>
       <noscript><p className="my-4">To enquire, <a className="underline" href={`mailto:${BRAND.email}`}>email {BRAND.email}</a> or call {BRAND.phone}.</p><style>{`.enquiry-form .enquiry-fields { display: none; }`}</style></noscript>
       <div className="enquiry-fields mt-6 grid gap-4">
         {[
@@ -242,8 +231,8 @@ function EnquiryForm({ compact = false, light = false, pageTitle = "Website enqu
           Job details *
           <textarea id={id + "message"} name="message" required maxLength={2000} className={fieldClass + " min-h-32"} placeholder="Scope, timing and anything we need to know" value={form.message} onChange={update("message")} />
         </label>
-        <button type="submit" className="bg-[#005BFF] px-6 py-4 font-semibold text-white transition hover:bg-[#003C8F]">Prepare enquiry email →</button>
-        <button type="button" onClick={copyEnquiry} className={`min-h-11 border px-4 py-3 text-sm font-medium ${light ? "border-white/12 text-slate-950 hover:bg-slate-100" : "border-white/25 text-white hover:bg-white/10"}`}>Copy enquiry instead</button>
+        <button type="submit" className="min-h-12 bg-[#005BFF] px-6 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-white transition hover:bg-[#003C8F]">Prepare enquiry email →</button>
+        <button type="button" onClick={copyEnquiry} className={`min-h-11 border px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] ${light ? "border-white/12 text-slate-950 hover:bg-slate-100" : "border-white/25 text-white hover:bg-white/10"}`}>Copy enquiry instead</button>
         <p role="status" aria-live="polite" className={`text-sm leading-6 ${light ? "text-[#005BFF]" : "text-[#C9E3FF]"}`}>{status}</p>
         <p className="break-words text-xs leading-5 text-slate-400">Or email <a href={`mailto:${BRAND.email}`} className="underline">{BRAND.email}</a>. Your enquiry is sent only when you send the email.</p>
       </div>
@@ -251,86 +240,90 @@ function EnquiryForm({ compact = false, light = false, pageTitle = "Website enqu
   );
 }
 
-function DropdownMenu({ group }) {
-  const [open, setOpen] = useState(false);
-  const root = useRef(null);
-  const trigger = useRef(null);
-  const id = useId();
-  useEffect(() => {
-    if (!open) return;
-    const dismiss = (event) => { if (!root.current?.contains(event.target)) setOpen(false); };
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, [open]);
+function ServicesIndex() {
+  const [active, setActive] = useState(0);
+  const current = seoPages[active] || seoPages[0];
   return (
-    <div ref={root} className="static" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} onKeyDown={(event) => {
-      if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); }
-    }}>
-      <button ref={trigger} type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10">
-        {group.label}<span aria-hidden="true">{open ? "−" : "+"}</span>
-      </button>
-      <div id={id} hidden={!open} className="absolute right-0 top-full z-50 mt-2 max-h-[70vh] w-[340px] overflow-y-auto rounded-2xl border border-white/15 bg-[#0B1118] p-3 shadow-2xl">
-        {group.items.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 hover:bg-[#005BFF]">
-            <span className="block text-sm font-semibold text-white">{item.label}</span>
-            <span className="mt-1 block text-xs leading-5 text-slate-300">{item.text}</span>
+    <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+      <div className="min-w-0 border-t border-white/[0.08]">
+        {seoPages.map((page, index) => (
+          <a
+            key={page.path}
+            href={page.path}
+            onMouseEnter={() => setActive(index)}
+            onFocus={() => setActive(index)}
+            className={`service-row group grid grid-cols-[40px_1fr_auto] items-center gap-4 border-b border-white/[0.08] py-5 sm:grid-cols-[56px_1fr_auto] ${active === index ? "is-active" : ""}`}
+          >
+            <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-slate-500">{String(index + 1).padStart(2, "0")}</span>
+            <span className="min-w-0">
+              <span className="flex items-center gap-3">
+                <img src={serviceImage(index)} alt={`${page.title} project photography`} loading="lazy" width={96} height={72} className="service-thumb h-12 w-16 object-cover lg:hidden" />
+                <span className="font-display text-xl font-semibold leading-tight tracking-[-0.02em] text-white sm:text-2xl">{page.navLabel}</span>
+              </span>
+              <span className="mt-1 block text-sm leading-6 text-slate-400">{page.eyebrow}</span>
+            </span>
+            <span className="font-mono text-sm text-[#86C0F4] transition group-hover:translate-x-1">→</span>
           </a>
         ))}
+      </div>
+      <div className="hidden lg:block">
+        <div className="sticky top-28">
+          <div className="panel-glow relative aspect-[4/5] overflow-hidden border border-white/[0.08]">
+            <img src={serviceImage(active)} alt={`${current.title} project photography`} loading="lazy" width={900} height={1125} className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050A12] via-[#050A12]/10 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#86C0F4]">{current.eyebrow}</p>
+              <p className="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-white">{current.title}</p>
+            </div>
+          </div>
+          <p className="mt-4 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">Hover or focus a row to preview</p>
+        </div>
       </div>
     </div>
   );
 }
 
-function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const menuButton = useRef(null);
-  const root = useRef(null);
-  const closeMenu = () => setMobileOpen(false);
+function ProcessSteps({ steps }) {
+  const ref = useRef(null);
+  const [progress, setProgress] = useState(0);
   useEffect(() => {
-    if (!mobileOpen) return;
-    const dismiss = (event) => {
-      if (event.type === "keydown" && event.key === "Escape") {
-        setMobileOpen(false);
-        menuButton.current?.focus();
-      } else if (event.type === "pointerdown" && !root.current?.contains(event.target)) {
-        setMobileOpen(false);
-      }
+    const node = ref.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setProgress(1); return; }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = node.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const passed = viewport * 0.82 - rect.top;
+      const total = rect.height + viewport * 0.35;
+      setProgress(Math.max(0, Math.min(1, passed / total)));
     };
-    document.addEventListener("keydown", dismiss);
-    document.addEventListener("pointerdown", dismiss);
-    return () => {
-      document.removeEventListener("keydown", dismiss);
-      document.removeEventListener("pointerdown", dismiss);
-    };
-  }, [mobileOpen]);
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (frame) cancelAnimationFrame(frame); };
+  }, []);
   return (
-    <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <header ref={root} className="sticky top-0 z-50 border-b border-white/10 bg-[#050A12]/[0.96] backdrop-blur-xl">
-        <div className="relative mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:min-h-[88px] lg:px-10">
-          <a href="/" className="flex min-w-0 items-center gap-3" onClick={closeMenu}>
-            <img src="/jjds-logo.png" alt="JJDS Industries" className="h-12 w-12 object-contain sm:h-14 sm:w-14 lg:h-16 lg:w-16" />
-            <div className="hidden sm:block">
-              <p className="text-sm font-semibold tracking-[0.1em] text-white sm:text-base">JJDS INDUSTRIES</p>
-              <p className="mt-1 hidden text-[11px] text-slate-400 sm:block">Industrial installation & mechanical works</p>
+    <div ref={ref} className="relative mt-10 pl-8 sm:pl-12">
+      <div className="absolute left-[7px] top-0 h-full w-px bg-white/[0.08] sm:left-[11px]" />
+      <div className="absolute left-[7px] top-0 w-px bg-gradient-to-b from-[#66BFFF] to-[#005BFF] sm:left-[11px]" style={{ height: `${progress * 100}%` }} />
+      <ol className="grid gap-8">
+        {steps.map(([num, title, text]) => (
+          <li key={num} className="relative">
+            <span className="absolute -left-8 top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#2F8DFF] bg-[#050A12] sm:-left-12" />
+            <div className="grid gap-2 sm:grid-cols-[56px_1fr]">
+              <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#86C0F4]">{num}</span>
+              <div>
+                <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-white">{title}</h3>
+                <p className="mt-2 max-w-[60ch] text-sm leading-6 text-slate-400">{text}</p>
+              </div>
             </div>
-          </a>
-          <div className="flex items-center gap-3">
-            <nav aria-label="Main navigation" className="hidden items-center gap-3 xl:flex">
-              {menuGroups.map((group) => <DropdownMenu key={group.label} group={group} />)}
-            </nav>
-            <a href="/live-job-library" className="inline-flex min-h-11 items-center justify-center border border-[#2F8DFF] px-5 text-sm font-semibold text-white transition hover:bg-[#005BFF]">Gallery</a>
-            <button ref={menuButton} type="button" aria-label="Toggle navigation menu" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen((open) => !open)} className="min-h-11 border border-white/20 px-4 text-sm font-semibold text-white xl:hidden">{mobileOpen ? "Close" : "Menu"}</button>
-          </div>
-        </div>
-        <nav id="mobile-navigation" hidden={!mobileOpen} aria-label="Mobile navigation" className="max-h-[calc(100svh-180px)] overflow-y-auto border-t border-white/10 bg-[#050A12] px-4 py-4 xl:hidden">
-          {menuGroups.map((group) => <div key={group.label} className="mb-5">
-            <p className="mb-2 text-xs font-semibold tracking-widest text-[#99C8FF]">{group.label}</p>
-            <div className="grid gap-2 sm:grid-cols-2">{group.items.map((item) => <a key={item.href + item.label} href={item.href} onClick={closeMenu} className="block border-b border-white/10 px-2 py-3 text-sm text-white">{item.label}</a>)}</div>
-          </div>)}
-        </nav>
-      </header>
-    </>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -367,21 +360,24 @@ function HomePage() {
       <Header />
       <noscript><style>{`[data-home-panel][hidden] { display: block !important; } [data-home-panel] + [data-home-panel] { margin-top: 3rem; }`}</style></noscript>
       <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#050A12] text-white">
-        <section className="relative isolate overflow-hidden border-b border-white/10">
+        <section className="relative isolate overflow-hidden border-b border-white/[0.08]">
           <Image
             fill priority sizes="100vw"
             src={latestProjectImages[0]}
-            alt="JJDS industrial project installation"
+            alt="JJDS Industries industrial installation project"
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,18,0.97)_0%,rgba(5,10,18,0.86)_42%,rgba(5,10,18,0.38)_100%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(0,91,255,0.30),transparent_38%)]" />
-          <div className="relative mx-auto flex min-h-[560px] max-w-[1600px] flex-col justify-center px-5 py-16 sm:px-8 md:px-12 lg:min-h-[680px] lg:px-16">
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,18,0.97)_0%,rgba(5,10,18,0.86)_42%,rgba(5,10,18,0.30)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,10,18,0.96)_0%,rgba(5,10,18,0.18)_48%,rgba(5,10,18,0.08)_100%)]" />
+          <div className="absolute inset-0 blueprint-grid opacity-40" />
+          <div className="relative mx-auto flex min-h-[620px] max-w-[1600px] flex-col justify-center px-5 py-20 sm:px-8 md:px-12 lg:min-h-[760px] lg:px-16">
             <SectionLabel light>INTEGRATED INDUSTRIAL DELIVERY</SectionLabel>
-            <h1 className="mt-7 max-w-5xl text-[clamp(3.15rem,8vw,7.4rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
-              Industrial work.<br /><span className="chrome-text">Delivered properly.</span>
+            <h1 className="hero-title mt-7 max-w-5xl text-[clamp(3.5rem,9vw,7.5rem)] font-semibold tracking-[-0.04em] text-white">
+              <span className="hero-line"><span style={{ "--line-delay": "80ms" }}>Industrial work.</span></span>
+              <span className="hero-line"><span style={{ "--line-delay": "180ms" }}>Delivered</span></span>
+              <span className="hero-line"><span style={{ "--line-delay": "280ms" }} className="chrome-text">properly.</span></span>
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+            <p className="measure mt-7 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
               Mechanical installation, structural steel, process pipework, shutdowns and industrial plant delivery — built around practical site execution.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -389,19 +385,28 @@ function HomePage() {
               <GhostButton href={`tel:${phoneClean}`}>Call {BRAND.phone}</GhostButton>
             </div>
           </div>
-          <div className="relative border-t border-white/12 bg-[#050A12]/85 backdrop-blur-sm">
+          <div className="relative border-t border-white/[0.08] bg-[#050A12]/80 backdrop-blur-sm">
             <div className="mx-auto grid max-w-[1600px] grid-cols-2 lg:grid-cols-4">
-              {trustStats.map(([title, text]) => (
-                <div key={title} className="border-b border-white/10 px-5 py-5 sm:px-8 lg:border-b-0 lg:border-r lg:border-white/10">
-                  <p className="text-base font-semibold text-white sm:text-lg">{title}</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-400">{text}</p>
+              {heroStats.map((stat) => (
+                <div key={stat.label} className="border-b border-white/[0.08] px-5 py-6 sm:px-8 lg:border-b-0 lg:border-r lg:border-white/[0.08]">
+                  <p className="font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl"><CountUp value={stat.value} /></p>
+                  <p className="mt-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">{stat.label}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+          <div className="marquee border-t border-white/[0.08] bg-[#050A12] py-3">
+            <div className="marquee-track">
+              {[...capabilityTicker, ...capabilityTicker].map((item, index) => (
+                <span key={`${item}-${index}`} className="flex items-center font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-slate-400" aria-hidden={index >= capabilityTicker.length ? "true" : undefined}>
+                  {item}<span className="mx-4 text-[#2F8DFF]">/</span>
+                </span>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="border-b border-white/10 bg-[#08111E]">
+        <section className="border-b border-white/[0.08] bg-[#08111E]">
           <div className="mx-auto max-w-[1600px] overflow-x-auto px-4 sm:px-6 lg:px-10">
             <nav aria-label="Homepage sections" className="flex min-w-max">
               {tabs.map(([id, label]) => (
@@ -410,7 +415,7 @@ function HomePage() {
                   href={`/#${id}`}
                   aria-current={activeTab === id ? "location" : undefined}
                   onClick={() => setActiveTab(id)}
-                  className={`inline-flex items-center min-h-16 border-b-2 px-5 text-sm font-semibold transition sm:px-7 ${
+                  className={`inline-flex min-h-16 items-center border-b-2 px-5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition sm:px-7 ${
                     activeTab === id
                       ? "border-[#2F8DFF] text-white"
                       : "border-transparent text-slate-400 hover:text-white"
@@ -424,148 +429,170 @@ function HomePage() {
         </section>
 
         <section className="bg-[#0B1118] text-white">
-          <div className="mx-auto max-w-[1500px] px-5 py-14 sm:px-8 sm:py-18 lg:px-12 lg:py-20">
+          <div className="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-[120px]">
             <section id="overview" data-home-panel hidden={activeTab !== "overview"} aria-label="Overview">
-              <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-                <div>
-                  <SectionLabel>OVERVIEW</SectionLabel>
-                  <h2 className="mt-7 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-                    <span className="chrome-text">Built for industrial site work.</span>
-                  </h2>
-                </div>
-                <div className="border-t border-white/12">
-                  {[
-                    ["01", "Mechanical", "Plant and equipment installation, alignment, upgrades and modifications."],
-                    ["02", "Structural", "Platforms, support steel, pipe racks, stairs, handrails and site modifications."],
-                    ["03", "Process", "Stainless, carbon steel and HDPE pipework with supports, tie-ins and testing support."],
-                    ["04", "Shutdowns", "Planned shutdown work, repairs, replacements and critical-path installation."],
-                  ].map(([n,t,x]) => (
-                    <div key={n} className="grid gap-3 border-b border-white/12 py-6 sm:grid-cols-[56px_180px_1fr] sm:gap-6">
-                      <span className="text-xs font-medium text-slate-400">{n}</span>
-                      <h3 className="text-lg font-semibold text-white">{t}</h3>
-                      <p className="text-sm leading-6 text-slate-400">{x}</p>
+              <Reveal>
+                <SectionIntro number="01" label="OVERVIEW" title="Built for industrial site work." lede="Mechanical, structural and process scopes coordinated through one site team." ratio="7/5" />
+              </Reveal>
+              <div className="mt-12 border-t border-white/[0.08]">
+                {[
+                  ["01", "Mechanical", "Plant and equipment installation, alignment, upgrades and modifications."],
+                  ["02", "Structural", "Platforms, support steel, pipe racks, stairs, handrails and site modifications."],
+                  ["03", "Process", "Stainless, carbon steel and HDPE pipework with supports, tie-ins and testing support."],
+                  ["04", "Shutdowns", "Planned shutdown work, repairs, replacements and critical-path installation."],
+                ].map(([n, t, x], index) => (
+                  <Reveal key={n} delay={index * 70}>
+                    <div className="grid gap-3 border-b border-white/[0.08] py-6 sm:grid-cols-[56px_200px_1fr] sm:gap-6">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-slate-500">{n}</span>
+                      <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white">{t}</h3>
+                      <p className="max-w-[60ch] text-sm leading-6 text-slate-400">{x}</p>
                     </div>
-                  ))}
+                  </Reveal>
+                ))}
+              </div>
+
+              <div className="relative mt-16 -mx-5 overflow-hidden border-y border-white/[0.08] sm:-mx-8 lg:-mx-12">
+                <div className="relative h-[420px] sm:h-[520px]">
+                  <img src={latestProjectImages[1]} alt="JJDS Industries mechanical installation project" loading="lazy" width={1600} height={900} className="h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050A12] via-[#050A12]/20 to-transparent" />
+                </div>
+                <div className="panel-glow absolute bottom-5 left-5 right-5 border border-white/[0.08] p-6 sm:bottom-8 sm:left-8 sm:right-auto sm:max-w-sm">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#86C0F4]">On site now</p>
+                  <p className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] text-white">{totalProjectPhotos} project photographs</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">Current JJDS installation, fabrication and site delivery work.</p>
                 </div>
               </div>
 
-              <div className="mt-14">
+              <div className="mt-16">
                 <SectionLabel light>Project photography</SectionLabel>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {galleryImages.map((photo) => (
-                    <figure key={photo.src} className="group overflow-hidden border-y border-white/10 bg-[#08111E]">
-                      <div className="relative h-56 overflow-hidden">
-                        <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  {galleryImages.map((photo, index) => (
+                    <Reveal key={photo.src} delay={index * 60}>
+                      <figure className="group relative aspect-[4/3] overflow-hidden border border-white/[0.08] bg-[#08111E]">
+                        <img src={photo.src} alt={photo.alt} loading="lazy" width={1200} height={900} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#050A12]/80 via-transparent to-transparent" />
-                        <span className="absolute bottom-4 left-4 border-l-2 border-[#2F8DFF] pl-3 text-xs font-semibold tracking-[0.12em] text-white">{photo.label}</span>
-                      </div>
-                    </figure>
+                        <figcaption className="absolute bottom-4 left-4 border-l-2 border-[#2F8DFF] pl-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white">{photo.label}</figcaption>
+                      </figure>
+                    </Reveal>
                   ))}
                 </div>
               </div>
             </section>
 
             <section id="capabilities" data-home-panel hidden={activeTab !== "capabilities"} aria-label="Capabilities">
-              <div className="grid gap-12 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
-                <div>
-                  <SectionLabel>CAPABILITIES</SectionLabel>
-                  <h2 className="mt-7 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-                    <span className="chrome-text">One contractor across the install package.</span>
-                  </h2>
-                  <p className="mt-6 max-w-lg leading-7 text-slate-400">
-                    Mechanical, structural and process scopes coordinated through one site team.
-                  </p>
+              <Reveal>
+                <SectionIntro number="02" label="CAPABILITIES" title="One contractor across the install package." lede="Mechanical, structural and process scopes coordinated through one site team." ratio="5/7" />
+              </Reveal>
+              <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {capabilityCards.map(([num, title, text], index) => (
+                  <Reveal key={num} delay={index * 60}>
+                    <a href={capabilityPaths[index]} className="panel-glow group flex h-full flex-col border border-white/[0.08] p-6 transition hover:border-[#2F8DFF]/50">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#86C0F4]">{num}</span>
+                      <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-white">{title}</h3>
+                      <p className="mt-3 text-sm leading-6 text-slate-400">{text}</p>
+                      <span className="mt-auto pt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[#86C0F4] transition group-hover:translate-x-1">Explore →</span>
+                    </a>
+                  </Reveal>
+                ))}
+              </div>
+              <div className="mt-16">
+                <div className="flex items-end justify-between gap-4">
+                  <SectionLabel light>Services index</SectionLabel>
+                  <a href="/services" className="inline-flex min-h-11 items-center font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#86C0F4] transition hover:text-white">All {seoPages.length} services →</a>
                 </div>
-                <div className="border-t border-white/12">
-                  {capabilityCards.map(([num,title,text], index) => (
-                    <div key={num} className="grid gap-3 border-b border-white/12 py-6 sm:grid-cols-[56px_210px_1fr] sm:gap-6">
-                      <span className="text-xs font-medium text-slate-400">{num}</span>
-                      <h3 className="text-lg font-semibold text-white"><a href={capabilityPaths[index]} className="hover:text-[#005BFF]">{title} →</a></h3>
-                      <p className="text-sm leading-6 text-slate-400">{text}</p>
-                    </div>
-                  ))}
+                <div className="mt-8">
+                  <ServicesIndex />
                 </div>
               </div>
-              <details className="mt-8 border-t border-white/12 py-5">
-                <summary className="cursor-pointer font-semibold">Explore all {seoPages.length} specialist services</summary>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{seoPages.map((page) => <a key={page.path} href={page.path} className="border-b border-white/12 py-3 font-semibold hover:text-[#005BFF]">{page.title} →</a>)}</div>
-              </details>
             </section>
 
             <section id="industries" data-home-panel hidden={activeTab !== "industries"} aria-label="Industries">
-              <div>
-                <div className="max-w-3xl">
-                  <SectionLabel>INDUSTRIES</SectionLabel>
-                  <h2 className="mt-7 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-                    <span className="chrome-text">Industrial sectors we work across.</span>
-                  </h2>
-                </div>
-                <div className="mt-10 grid border-t border-white/12 sm:grid-cols-2 lg:grid-cols-3">
-                  {industries.map((item,index) => (
-                    <div key={item} className="flex min-h-24 items-center border-b border-white/12 py-5 sm:border-r sm:px-6">
-                      <span className="mr-4 text-xs font-medium text-slate-400">{String(index + 1).padStart(2,"0")}</span>
-                      <span className="text-lg font-semibold text-white">{item}</span>
+              <Reveal>
+                <SectionIntro number="03" label="INDUSTRIES" title="Industrial sectors we work across." lede="From waste and water plants to manufacturing, civil infrastructure and remote sites." ratio="7/5" />
+              </Reveal>
+              <div className="mt-16 border-y border-white/[0.08] py-20 sm:py-24">
+                <p className="font-display text-[clamp(2.5rem,7vw,6.5rem)] font-semibold leading-[0.9] tracking-[-0.04em] text-white">
+                  <span className="block">Built for</span>
+                  <span className="block chrome-text">heavy industry.</span>
+                  <span className="block">Ready for site.</span>
+                </p>
+              </div>
+              <div className="mt-12 grid border-t border-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
+                {industries.map((item, index) => (
+                  <Reveal key={item} delay={index * 50} className={index === 0 || index === 4 ? "lg:col-span-2" : ""}>
+                    <div className="flex min-h-24 items-center border-b border-white/[0.08] py-5 sm:border-r sm:px-6">
+                      <span className="mr-4 font-mono text-[11px] font-medium tracking-[0.16em] text-slate-500">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="font-display text-lg font-semibold tracking-[-0.02em] text-white">{item}</span>
                     </div>
-                  ))}
-                </div>
+                  </Reveal>
+                ))}
               </div>
             </section>
 
             <section id="why" data-home-panel hidden={activeTab !== "why"} aria-label="Why">
-              <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+              <Reveal>
+                <SectionIntro number="04" label="WHY JJDS" title="Easy to deal with. Ready for site." lede="Defined scope, practical supervision, clear communication and clean handover." ratio="5/7" />
+              </Reveal>
+              <div className="mt-12 grid gap-4 sm:grid-cols-2">
+                {tierProof.map((item, index) => (
+                  <Reveal key={item.title} delay={index * 70}>
+                    <article className="panel-glow h-full border border-white/[0.08] p-6">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#86C0F4]">{String(index + 1).padStart(2, "0")}</span>
+                      <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-white">{item.title}</h3>
+                      <p className="mt-3 text-sm leading-6 text-slate-400">{item.text}</p>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+
+              <div className="mt-12 grid border-t border-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+                {trustStats.map(([title, text]) => (
+                  <div key={title} className="border-b border-white/[0.08] py-5 sm:border-r sm:px-5">
+                    <p className="font-display text-lg font-semibold tracking-[-0.02em] text-white">{title}</p>
+                    <p className="mt-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">{text}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-16 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
                 <div>
-                  <SectionLabel>WHY JJDS</SectionLabel>
-                  <h2 className="mt-7 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-                    <span className="chrome-text">Easy to deal with. Ready for site.</span>
-                  </h2>
-                  <p className="mt-6 max-w-lg leading-7 text-slate-400">
-                    Defined scope, practical supervision, clear communication and clean handover.
-                  </p>
+                  <SectionLabel light>Project controls</SectionLabel>
+                  <h3 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-4xl">Safety and quality kept with the job.</h3>
                 </div>
-                <div className="border-t border-white/12">
-                  {[
-                    ["01","Plan the work","Access, sequencing, lifts, shutdown windows and interfaces are worked through before the crew starts."],
-                    ["02","Run the work front","Supervision stays close to the job so decisions are made quickly and the work keeps moving."],
-                    ["03","Keep it clear","Scope, changes and progress are communicated without burying the client in paperwork."],
-                    ["04","Close it out","Inspections, defects and handover records are finished with the work."],
-                  ].map(([n,t,x]) => (
-                    <div key={n} className="grid gap-3 border-b border-white/12 py-6 sm:grid-cols-[56px_190px_1fr] sm:gap-6">
-                      <span className="text-xs font-medium text-slate-400">{n}</span>
-                      <h3 className="text-lg font-semibold text-white">{t}</h3>
-                      <p className="text-sm leading-6 text-slate-400">{x}</p>
-                    </div>
+                <div className="border-t border-white/[0.08]">
+                  {complianceItems.map((item, index) => (
+                    <Reveal key={item} delay={index * 50}>
+                      <div className="grid grid-cols-[44px_1fr] gap-4 border-b border-white/[0.08] py-4">
+                        <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-slate-500">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="text-sm font-semibold text-slate-200">{item}</span>
+                      </div>
+                    </Reveal>
                   ))}
                 </div>
               </div>
 
-              <div className="mt-12 border-t border-white/12 pt-8">
-                <SectionLabel light>Project controls</SectionLabel>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {complianceItems.map((item) => (
-                    <div key={item} className="flex items-start gap-3 border-b border-white/10 py-3 text-sm text-slate-300">
-                      <span className="text-[#2F8DFF]">✓</span>{item}
-                    </div>
-                  ))}
-                </div>
+              <div className="mt-16">
+                <SectionLabel light>Delivery approach</SectionLabel>
+                <h3 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-4xl">Plan it. Build it. Close it out.</h3>
+                <ProcessSteps steps={deliverySteps} />
               </div>
             </section>
 
             <section id="contact" data-home-panel hidden={activeTab !== "contact"} aria-label="Contact">
-              <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
+              <Reveal>
+                <SectionIntro number="05" label="CONTACT" title="Send the scope." lede="Drawings, photos, specifications or an RFQ are enough to get started." ratio="7/5" />
+              </Reveal>
+              <div className="mt-12 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
                 <div>
-                  <SectionLabel>CONTACT</SectionLabel>
-                  <h2 className="mt-7 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-                    <span className="chrome-text">Send the scope.</span>
-                  </h2>
-                  <p className="mt-6 max-w-lg leading-7 text-slate-400">
-                    Drawings, photos, specifications or an RFQ are enough to get started.
-                  </p>
-                  <div className="mt-8 border-t border-white/12">
-                    <a href={`tel:${phoneClean}`} className="block border-b border-white/12 py-4 font-semibold text-white">PH {BRAND.phone}</a>
-                    <a href={`mailto:${BRAND.email}`} className="block break-words border-b border-white/12 py-4 font-semibold text-white">EM {BRAND.email}</a>
+                  <div className="border-t border-white/[0.08]">
+                    <a href={`tel:${phoneClean}`} className="flex min-h-14 items-center justify-between border-b border-white/[0.08] py-4 font-display text-lg font-semibold text-white transition hover:text-[#99C8FF]"><span>PH {BRAND.phone}</span><span className="font-mono text-sm text-[#86C0F4]">→</span></a>
+                    <a href={`mailto:${BRAND.email}`} className="flex min-h-14 items-center justify-between gap-4 border-b border-white/[0.08] py-4 font-display text-lg font-semibold text-white transition hover:text-[#99C8FF]"><span className="break-all">EM {BRAND.email}</span><span className="font-mono text-sm text-[#86C0F4]">→</span></a>
                   </div>
+                  <p className="mt-6 max-w-sm text-sm leading-6 text-slate-400">JJDS Industries Pty Ltd • ABN {BRAND.abn} • ACN {BRAND.acn}</p>
                 </div>
-                <EnquiryForm light pageTitle="Website enquiry" />
+                <div className="panel-glow border border-white/[0.08] p-6 sm:p-8">
+                  <EnquiryForm pageTitle="Website enquiry" />
+                </div>
               </div>
             </section>
           </div>
@@ -573,92 +600,271 @@ function HomePage() {
       </main>
       <Footer />
       <MobileButtons />
+      <BackToTop />
     </>
+  );
+}
+
+function ServiceGallery({ page }) {
+  if (!page.gallery?.length) return null;
+  return (
+    <section className="mt-16">
+      <SectionLabel light>Project photography</SectionLabel>
+      <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-4xl">{page.galleryTitle || `${page.title} Gallery`}</h2>
+      <p className="measure mt-4 text-base leading-7 text-slate-400">{page.galleryIntro || "Real JJDS project photography showing installation, fabrication and site delivery capability."}</p>
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {page.gallery.map((photo, index) => (
+          <figure key={`${photo.src}-${index}`} className="group relative aspect-[4/3] overflow-hidden border border-white/[0.08] bg-[#0B1118]">
+            <img src={photo.src} alt={photo.alt} loading="lazy" width={1200} height={900} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050A12]/80 via-transparent to-transparent" />
+            <figcaption className="absolute bottom-4 left-4 border-l-2 border-[#2F8DFF] pl-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white">{photo.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
   );
 }
 
 function ServicePage({ page }) {
+  const pageIndex = seoPages.findIndex((item) => item.path === page.path);
+  const image = serviceImage(pageIndex < 0 ? 0 : pageIndex);
+  const related = seoPages.filter((item) => item.path !== page.path).slice(0, 4);
   return (
     <>
       <Header />
       <main id="main-content" tabIndex={-1} className="bg-[#050A12] text-white">
-        <section className="relative overflow-hidden px-4 py-14 sm:px-5 sm:py-20 md:py-32">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(47,141,255,0.22),transparent_34%),linear-gradient(135deg,#050A12,#08111E_55%,#050A12)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,91,255,0.30),transparent_34%),linear-gradient(90deg,rgba(5,10,18,0.94),rgba(5,10,18,0.62),rgba(5,10,18,0.9))]" />
-          <div className="relative mx-auto grid max-w-7xl gap-8 pt-4 sm:gap-10 sm:pt-8 lg:grid-cols-[1.1fr_0.9fr] lg:pt-12">
-            <div><SectionLabel light>{page.eyebrow}</SectionLabel><h1 className="chrome-text mt-4 text-[clamp(2.55rem,12vw,7rem)] font-semibold leading-[0.96] tracking-[-0.06em] sm:mt-5 sm:tracking-[-0.075em]">{page.title}</h1><p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8 md:text-xl">{page.hero}</p><div className="mt-8 flex flex-wrap gap-4"><GradientButton href="/#contact">Send RFQ / drawings</GradientButton><GhostButton href={`tel:${phoneClean}`}>Call now</GhostButton></div></div>
-            <EnquiryForm compact pageTitle={page.title} />
-          </div>
-        </section>
-        <section className="bg-white px-4 py-16 text-slate-950 sm:px-5 sm:py-24">
-          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
-            <div><SectionLabel>Scope and capability</SectionLabel><h2 className="mt-3 text-4xl font-semibold tracking-[-0.015em] md:text-6xl">Site capability that matches the work.</h2><p className="mt-6 text-lg leading-8 text-slate-400">{page.description}</p></div>
-            <div className="border-t border-white/12">{page.bullets.map((item, index) => <div key={item} className="grid grid-cols-[44px_1fr] border-b border-white/12 py-5"><span className="text-xs font-medium text-slate-400">0{index + 1}</span><span className="text-base font-semibold text-slate-800">{item}</span></div>)}</div>
-          </div>
-        </section>
-
-        <ServiceGallery page={page} />
-
-        
-
-        <section className="bg-[#0B1118] px-4 py-16 sm:px-5 sm:py-24">
-          <div className="mx-auto max-w-7xl"><SectionLabel light>Best fit sectors</SectionLabel><h2 className="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.015em] md:text-6xl">Where our crews are a good fit.</h2><div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-6">{page.sectors.map((item) => <span key={item} className="text-base font-semibold text-white">{item}</span>)}</div></div>
-        </section>
-        <section className="bg-slate-100 px-5 py-24 text-slate-950">
-          <div className="mx-auto max-w-7xl">
-            <SectionLabel>Delivery approach</SectionLabel>
-            <h2 className="mt-3 max-w-5xl text-4xl font-semibold tracking-[-0.015em] md:text-6xl">Plan it. Build it. Close it out.</h2>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {deliverySteps.map(([num, title, text]) => <article key={num} className="border-b border-white/12 py-6"><span className="text-sm font-semibold text-[#005BFF]">{num}</span><h3 className="mt-4 text-2xl font-black">{title}</h3><p className="mt-3 leading-7 text-slate-400">{text}</p></article>)}
+        <section className="relative isolate overflow-hidden border-b border-white/[0.08]">
+          <img src={image} alt={`${page.title} project photography`} className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,18,0.97)_0%,rgba(5,10,18,0.86)_45%,rgba(5,10,18,0.45)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,10,18,0.96)_0%,rgba(5,10,18,0.20)_55%,rgba(5,10,18,0.10)_100%)]" />
+          <div className="absolute inset-0 blueprint-grid opacity-40" />
+          <div className="relative mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-[140px]">
+            <SectionLabel light>{page.eyebrow}</SectionLabel>
+            <h1 className="mt-6 max-w-5xl font-display text-[clamp(2.8rem,8vw,6.8rem)] font-semibold leading-[0.9] tracking-[-0.04em] text-white">
+              <span className="chrome-text">{page.title}</span>
+            </h1>
+            <p className="measure mt-6 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">{page.hero}</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <GradientButton href="#service-enquiry">Send RFQ / drawings</GradientButton>
+              <GhostButton href={`tel:${phoneClean}`}>Call now</GhostButton>
             </div>
           </div>
         </section>
-        <section className="bg-[#0B1118] px-4 py-16 sm:px-5 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <SectionLabel light>Project controls</SectionLabel>
-            <h2 className="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.015em] md:text-6xl">Safety and quality kept with the job.</h2>
-            <div className="mt-10 border-t border-white/15">{complianceItems.map((item, index) => <div key={item} className="grid grid-cols-[44px_1fr] border-b border-white/15 py-5"><span className="text-xs font-medium text-slate-500">0{index + 1}</span><span className="font-semibold text-white">{item}</span></div>)}</div>
+
+        <div className="mx-auto grid max-w-[1500px] gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-12 lg:py-[120px]">
+          <div className="min-w-0">
+            <section>
+              <Reveal>
+                <SectionIntro number="01" label="SCOPE" title="Site capability that matches the work." lede={page.description} ratio="7/5" />
+              </Reveal>
+              <dl className="mt-10 border-t border-white/[0.08]">
+                {[
+                  ["Service", page.title],
+                  ["Scope", page.hero],
+                  ["Sectors", page.sectors.join(" · ")],
+                  ["Delivery", "Australia-wide mobilisation"],
+                ].map(([label, value]) => (
+                  <div key={label} className="spec-row grid gap-2 border-b border-white/[0.08] py-5 sm:grid-cols-[180px_1fr]">
+                    <dt className="spec-label">{label}</dt>
+                    <dd className="max-w-[60ch] text-sm leading-6 text-slate-200 sm:text-base">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            <section className="mt-16">
+              <Reveal>
+                <SectionIntro number="02" label="DELIVERABLES" title="What we deliver." ratio="5/7" />
+              </Reveal>
+              <ol className="mt-10 border-t border-white/[0.08]">
+                {page.bullets.map((item, bulletIndex) => (
+                  <Reveal key={item} delay={bulletIndex * 60}>
+                    <li className="grid grid-cols-[56px_1fr] gap-4 border-b border-white/[0.08] py-5">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#86C0F4]">{String(bulletIndex + 1).padStart(2, "0")}</span>
+                      <span className="font-display text-lg font-semibold tracking-[-0.02em] text-white">{item}</span>
+                    </li>
+                  </Reveal>
+                ))}
+              </ol>
+            </section>
+
+            <ServiceGallery page={page} />
+
+            <section className="mt-16">
+              <SectionLabel light>Best fit sectors</SectionLabel>
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.08] pt-6">
+                {page.sectors.map((item) => (
+                  <span key={item} className="border border-white/[0.12] px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-200">{item}</span>
+                ))}
+              </div>
+            </section>
+
+            <section className="mt-16">
+              <SectionLabel light>Delivery approach</SectionLabel>
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-4xl">Plan it. Build it. Close it out.</h2>
+              <ProcessSteps steps={deliverySteps} />
+            </section>
+
+            <section className="mt-16">
+              <SectionLabel light>Project controls</SectionLabel>
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-4xl">Safety and quality kept with the job.</h2>
+              <div className="mt-8 border-t border-white/[0.08]">
+                {complianceItems.map((item, itemIndex) => (
+                  <div key={item} className="grid grid-cols-[44px_1fr] gap-4 border-b border-white/[0.08] py-4">
+                    <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-slate-500">{String(itemIndex + 1).padStart(2, "0")}</span>
+                    <span className="text-sm font-semibold text-slate-200">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="mt-16">
+              <SectionLabel light>Related services</SectionLabel>
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-4xl">Other scopes we deliver.</h2>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {related.map((item) => (
+                  <a key={item.path} href={item.path} className="panel-glow group flex items-center gap-4 border border-white/[0.08] p-4 transition hover:border-[#2F8DFF]/50">
+                    <img src={serviceImage(Math.max(0, seoPages.findIndex((entry) => entry.path === item.path)))} alt={`${item.title} project photography`} loading="lazy" width={160} height={120} className="h-20 w-24 shrink-0 object-cover" />
+                    <span className="min-w-0">
+                      <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#86C0F4]">{item.eyebrow}</span>
+                      <span className="mt-1 block font-display text-lg font-semibold leading-tight tracking-[-0.02em] text-white">{item.title}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
           </div>
-        </section>
-        <section className="bg-[#08111E] px-4 py-16 sm:px-5 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <SectionLabel light>Related services</SectionLabel>
-            <h2 className="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.015em] md:text-6xl">Other scopes we deliver.</h2>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {seoPages.filter((item) => item.path !== page.path).slice(0, 4).map((item) => (
-                <a key={item.path} href={item.path} className="border-t border-white/15 py-5 transition hover:text-[#66BFFF]">
-                  <span className="text-[11px] font-semibold tracking-[0.16em] text-[#86C0F4]">{item.eyebrow}</span>
-                  <span className="mt-2 block text-lg font-semibold text-white">{item.title}</span>
-                </a>
-              ))}
+
+          <aside id="service-enquiry" className="lg:sticky lg:top-28 lg:self-start">
+            <div className="panel-glow border border-white/[0.08] p-6 sm:p-8">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#86C0F4]">Next step</p>
+              <p className="mt-3 text-sm leading-6 text-slate-300">Send drawings, photos or an RFQ. We will confirm scope, access and mobilisation.</p>
+              <div className="chrome-rule my-6" />
+              <EnquiryForm pageTitle={page.title} />
             </div>
-          </div>
-        </section>
-        <section className="bg-white px-4 py-16 text-slate-950 sm:px-5 sm:py-24"><div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_0.9fr]"><div><SectionLabel>Why JJDS</SectionLabel><h2 className="mt-3 text-4xl font-semibold tracking-[-0.015em] md:text-6xl">A practical contractor you can deal with directly.</h2><p className="mt-6 text-lg leading-8 text-slate-400">JJDS provides experienced trades with direct supervision and straightforward communication. We work through site issues as they come up and keep the client informed.</p><div className="mt-8 flex flex-wrap gap-4"><GradientButton href="/#contact">Start enquiry</GradientButton><a href="/" className="inline-flex min-h-12 items-center justify-center border border-slate-950 px-6 text-sm font-semibold text-slate-950 transition hover:bg-slate-950 hover:text-white">Back home</a></div></div><div className="min-h-72 border-l border-white/12 bg-[linear-gradient(135deg,#f8fafc,#eef4fb)]" /></div></section>
+          </aside>
+        </div>
       </main>
       <Footer />
       <MobileButtons />
+      <BackToTop />
     </>
   );
 }
 
-function Footer() {
-  return <footer className="border-t border-white/10 bg-[#050A12] px-5 py-14 text-slate-300">
-    <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 lg:grid-cols-4">
-      <div><img src="/jjds-logo.png" alt="JJDS Industries" className="h-28 w-auto object-contain" /><p className="mt-5 max-w-sm leading-7 text-slate-400">Integrated industrial construction, mechanical installation, structural steel, process pipework, shutdown and maintenance support across Australia.</p></div>
-      <div><p className="font-semibold tracking-[0.18em] text-white">Capabilities</p><div className="mt-5 grid gap-3 text-sm">{seoPages.slice(0, 6).map((page) => <a key={page.path} href={page.path} className="hover:text-[#99C8FF]">{page.navLabel}</a>)}</div></div>
-      <div><p className="font-semibold tracking-[0.18em] text-white">Company</p><div className="mt-5 grid gap-3 text-sm"><a href="/#why" className="hover:text-[#99C8FF]">Why JJDS</a><a href="/live-job-library" className="hover:text-[#99C8FF]">Project Gallery</a><a href="/hseq-compliance" className="hover:text-[#99C8FF]">HSEQ & Quality</a><a href="/#contact" className="hover:text-[#99C8FF]">Request a Quote</a></div></div>
-      <div><p className="font-semibold tracking-[0.18em] text-white">Contact</p><div className="mt-5 grid gap-3 text-sm"><a href={`tel:${phoneClean}`} className="hover:text-[#99C8FF]">{BRAND.phone}</a><a href={`mailto:${BRAND.email}`} className="break-all hover:text-[#99C8FF]">{BRAND.email}</a><p>Australia</p><p>Nationwide mobilisation</p></div></div>
-    </div>
-    <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 md:flex-row md:justify-between"><p>© 2026 {BRAND.name}. All rights reserved.</p><p>JJDS Industries Pty Ltd • ABN {BRAND.abn} • ACN {BRAND.acn}</p></div>
-  </footer>;
+function ServicesIndexPage() {
+  return (
+    <>
+      <Header />
+      <main id="main-content" tabIndex={-1} className="bg-[#050A12] text-white">
+        <section className="relative isolate overflow-hidden border-b border-white/[0.08]">
+          <div className="absolute inset-0 blueprint-grid opacity-40" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(0,91,255,0.22),transparent_38%)]" />
+          <div className="relative mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-[140px]">
+            <SectionLabel light>SERVICES INDEX</SectionLabel>
+            <h1 className="mt-6 max-w-5xl font-display text-[clamp(3rem,9vw,7.5rem)] font-semibold leading-[0.88] tracking-[-0.04em] text-white">
+              <span className="chrome-text">{seoPages.length} specialist service lines.</span>
+            </h1>
+            <p className="measure mt-6 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">Mechanical installation, structural steel, process pipework, shutdowns and industrial plant delivery.</p>
+          </div>
+        </section>
+        <section className="px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-[120px]">
+          <div className="mx-auto max-w-[1500px]">
+            <ServicesIndex />
+          </div>
+        </section>
+        <section className="border-y border-white/[0.08] bg-[#08111E] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-[120px]">
+          <div className="mx-auto grid max-w-[1500px] gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+            <div>
+              <SectionLabel light>Need a crew?</SectionLabel>
+              <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-5xl">Need a contractor for your next job?</h2>
+              <p className="measure mt-5 text-base leading-7 text-slate-400">Mechanical installation, structural steel, process pipework, shutdowns and maintenance.</p>
+            </div>
+            <div className="flex flex-wrap gap-4 lg:justify-end">
+              <GradientButton href="/#contact">Send an RFQ</GradientButton>
+              <GhostButton href={`tel:${phoneClean}`}>Call JJDS</GhostButton>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <MobileButtons />
+      <BackToTop />
+    </>
+  );
 }
 
-function MobileButtons() {
-  return <div className="pb-[env(safe-area-inset-bottom)] fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-white/10 bg-[#050A12]/95 backdrop-blur md:hidden"><a href={`tel:${phoneClean}`} className="flex min-h-14 items-center justify-center bg-[#005BFF] px-4 text-sm font-semibold text-white">Call JJDS</a><a href={`sms:${phoneClean}?&body=${encodeURIComponent("Hi JJDS, I would like to enquire about a job.")}`} className="flex min-h-14 items-center justify-center border-l border-white/10 px-4 text-sm font-semibold text-white">SMS JJDS</a></div>;
+function ProjectsPage() {
+  return (
+    <>
+      <Header />
+      <main id="main-content" tabIndex={-1} className="bg-[#050A12] text-white">
+        <section className="relative isolate overflow-hidden border-b border-white/[0.08]">
+          <div className="absolute inset-0 blueprint-grid opacity-40" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(0,91,255,0.22),transparent_38%)]" />
+          <div className="relative mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-[140px]">
+            <SectionLabel light>PROJECTS</SectionLabel>
+            <h1 className="mt-6 max-w-5xl font-display text-[clamp(3rem,9vw,7.5rem)] font-semibold leading-[0.88] tracking-[-0.04em] text-white">
+              <span className="chrome-text">Live project work.</span>
+            </h1>
+            <p className="measure mt-6 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">Current JJDS Industries project photography and a clear look at the work we carry out.</p>
+          </div>
+        </section>
+        <section className="px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-[120px]">
+          <div className="mx-auto max-w-[1500px]">
+            <LiveJobGallery jobs={liveJobs} />
+          </div>
+        </section>
+        <section className="border-y border-white/[0.08] bg-[#08111E] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-[120px]">
+          <div className="mx-auto grid max-w-[1500px] gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+            <div>
+              <SectionLabel light>Need a crew?</SectionLabel>
+              <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-5xl">Need a contractor for your next job?</h2>
+              <p className="measure mt-5 text-base leading-7 text-slate-400">Mechanical installation, structural steel, process pipework, shutdowns and maintenance.</p>
+            </div>
+            <div className="flex flex-wrap gap-4 lg:justify-end">
+              <GradientButton href="/#contact">Send an RFQ</GradientButton>
+              <GhostButton href={`tel:${phoneClean}`}>Call JJDS</GhostButton>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <MobileButtons />
+      <BackToTop />
+    </>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <>
+      <Header />
+      <main id="main-content" tabIndex={-1} className="relative grid min-h-[70vh] place-items-center overflow-hidden bg-[#050A12] px-5 py-24 text-white">
+        <div className="absolute inset-0 blueprint-grid opacity-30" />
+        <div className="relative mx-auto max-w-3xl text-center">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#86C0F4]">JJDS INDUSTRIES / 404</p>
+          <p className="mt-6 font-display text-[clamp(6rem,20vw,14rem)] font-semibold leading-none tracking-[-0.06em] chrome-text">404</p>
+          <h1 className="mt-4 font-display text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">We couldn't find that page.</h1>
+          <p className="mx-auto mt-5 max-w-xl leading-7 text-slate-400">Find our industrial installation services or get in touch about your project.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <GradientButton href="/services">View services</GradientButton>
+            <GhostButton href="/projects">View projects</GhostButton>
+            <GhostButton href="/#contact">Contact JJDS</GhostButton>
+          </div>
+        </div>
+      </main>
+      <Footer />
+      <MobileButtons />
+      <BackToTop />
+    </>
+  );
 }
 
 export default function App({ path = "/" }) {
+  if (path === "/services") return <ServicesIndexPage />;
+  if (path === "/projects") return <ProjectsPage />;
+  if (path === "/404") return <NotFoundPage />;
   const page = seoPages.find((item) => item.path === path || item.aliases?.includes(path));
   if (page) return <ServicePage page={page} />;
   return <HomePage />;

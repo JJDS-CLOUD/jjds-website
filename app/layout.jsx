@@ -1,5 +1,26 @@
 import "../src/index.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Archivo, Inter, IBM_Plex_Mono } from "next/font/google";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800", "900"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-plex-mono",
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
 
 const SITE = "https://www.jjdsindustries.com.au";
 
@@ -87,13 +108,23 @@ const organizationSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-AU">
+    <html lang="en-AU" className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteSchema, organizationSchema]) }}
         />
         {children}
+        <svg className="jjds-grain" aria-hidden="true" focusable="false">
+          <filter id="jjds-noise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#jjds-noise)" />
+        </svg>
         <SpeedInsights />
       </body>
     </html>
